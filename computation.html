@@ -57,26 +57,76 @@
         </section>
 
         <!-- User Input Section:
-     Allows the user to enter polynomial coefficients
-     and a divisor root for synthetic division. -->
+     Explains how students should enter information
+     into the calculator and provides examples. -->
 
         <section>
 
-            <label>Polynomial Coefficients:</label>
+            <h2>How to Use the Calculator</h2>
+
+            <p>
+                Enter the coefficients of your polynomial separated by commas.
+            </p>
+
+            <p>
+                Example:
+                x³ + 5x² + 2x - 8
+            </p>
+
+            <p>
+                Should be entered as:
+                <strong>1,5,2,-8</strong>
+            </p>
+
+            <p>
+                If dividing by (x - 2), enter:
+                <strong>2</strong>
+                as the divisor root.
+            </p>
+
+            <label for="coefficients">
+                Polynomial Coefficients:
+            </label>
 
             <input type="text" id="coefficients" placeholder="Example: 1,5,2,-8">
 
             <br><br>
 
-            <label>Divisor Root:</label>
+            <label for="divisor">
+                Divisor Root:
+            </label>
 
-            <input type="number" id="divisor">
+            <input type="number" id="divisor" placeholder="Example: 2">
 
             <br><br>
 
             <button onclick="syntheticDivision()">
                 Calculate
             </button>
+
+        </section>
+
+        <!-- Results Section:
+     Displays the quotient, remainder,
+     and all steps used in the synthetic division process. -->
+
+        <section>
+
+            <h2>Results</h2>
+
+            <p id="quotientOutput">
+                Quotient will appear here.
+            </p>
+
+            <p id="remainderOutput">
+                Remainder will appear here.
+            </p>
+
+            <h3>Step-by-Step Work</h3>
+
+            <div id="stepsOutput">
+                Steps will appear here.
+            </div>
 
         </section>
 

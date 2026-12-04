@@ -3,25 +3,37 @@ function syntheticDivision() {
 
     let coefficients =
         document.getElementById("coefficients")
-        .value
-        .split(",")
-        .map(Number);
+            .value
+            .split(",")
+            .map(Number);
 
     let divisor =
-        parseFloat(
-            document.getElementById("divisor").value
-        );
+        Number(document.getElementById("divisor").value);
 
     let results = [];
 
+    let steps = "";
+
     results[0] = coefficients[0];
+
+    steps += "Bring down " + coefficients[0] + "<br>";
 
     for (let i = 1; i < coefficients.length; i++) {
 
-        results[i] =
-            coefficients[i] +
+        let multiplied =
             results[i - 1] * divisor;
 
+        steps += results[i - 1] +
+            " × " + divisor +
+            " = " + multiplied + "<br>";
+
+        results[i] =
+            coefficients[i] + multiplied;
+
+        steps += coefficients[i] +
+            " + " + multiplied +
+            " = " + results[i] +
+            "<br><br>";
     }
 
     let remainder =
@@ -37,4 +49,8 @@ function syntheticDivision() {
     document.getElementById("remainderOutput")
         .textContent =
         "Remainder: " + remainder;
+
+    document.getElementById("stepsOutput")
+        .innerHTML =
+        steps;
 }

@@ -151,3 +151,18 @@ a {
 a:hover {
     color: #0d47a1;
 }
+
+#quotientOutput,
+#remainderOutput,
+#stepsOutput {
+
+    background-color: #e8f1ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border-left: 5px solid #1565c0;
+}
+
+#stepsOutput {
+    font-family: monospace;
+}

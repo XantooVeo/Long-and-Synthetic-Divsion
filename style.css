@@ -43,6 +43,7 @@ nav a {
 }
 
 nav a:hover {
+    color: white;
     text-decoration: underline;
 }
 
@@ -148,7 +149,7 @@ a {
     color: #1565c0;
 }
 
-a:hover {
+main a:hover {
     color: #0d47a1;
 }
 
@@ -165,4 +166,38 @@ a:hover {
 
 #stepsOutput {
     font-family: monospace;
+}
+
+#feedback1,
+#feedback2 {
+
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#solution1,
+#solution2 {
+
+    background-color: #e8f1ff;
+    border-left: 5px solid #1565c0;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+/* ==========================
+   Video Styling
+   Formats embedded learning videos.
+   ========================== */
+
+iframe {
+
+    max-width: 100%;
+
+    border: none;
+
+    border-radius: 10px;
+
+    margin-top: 10px;
+
+    margin-bottom: 20px;
 }

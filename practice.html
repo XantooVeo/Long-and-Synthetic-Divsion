@@ -16,6 +16,8 @@
 
     <!-- Link to style.css page for styling the webpage -->
     <link rel="stylesheet" href="style.css">
+
+    <script src="practice.js"></script>
 </head>
 
 <body>
@@ -43,32 +45,40 @@
     <main>
 
         <!-- Synthetic Division Practice Section:
-             Contains polynomial division problems that
-             can be solved using synthetic division. -->
+     Allows students to practice synthetic division
+     and receive immediate feedback. -->
+
         <section>
 
-            <h2>Synthetic Division Problems</h2>
+            <h2>Synthetic Division Practice Problems</h2>
+
+            <h3>Problem 1</h3>
 
             <p>
-                Try solving the following problems using
-                synthetic division before checking your answers.
+                Divide:
+                (x³ + 5x² + 2x - 8) ÷ (x - 2)
             </p>
 
-            <ol>
+            <label>Quotient:</label>
 
-                <li>
-                    (x³ + 5x² + 2x - 8) ÷ (x - 2)
-                </li>
+            <input type="text" id="answer1" placeholder="Enter your answer here">
+            <br><br>
 
-                <li>
-                    (2x⁴ - 3x² + 6) ÷ (x + 1)
-                </li>
+            <button onclick="checkProblem1()">
+                Check Answer
+            </button>
 
-                <li>
-                    (x⁴ - 4x² + 3) ÷ (x - 1)
-                </li>
+            <button onclick="showProblem1Solution()">
+                Show Solution
+            </button>
 
-            </ol>
+            <button onclick="hideProblem1Solution()">
+                Hide Solution
+            </button>
+
+            <p id="feedback1"></p>
+
+            <div id="solution1"></div>
 
         </section>
 
@@ -77,30 +87,44 @@
         <!-- Long Division Practice Section:
              Contains polynomial division problems that
              require the long division method. -->
+        <!-- Long Division Practice Section:
+     Allows students to practice polynomial
+     long division and check their answers. -->
+
         <section>
 
-            <h2>Long Division Problems</h2>
+            <h2>Long Division Practice Problems</h2>
+
+            <h3>Problem 2</h3>
 
             <p>
-                Try solving the following problems using
-                polynomial long division.
+                Divide:
+                (x³ + 4x² - x + 6) ÷ (x² + 1)
             </p>
 
-            <ol>
+            <label>
+                Enter your quotient:
+            </label>
 
-                <li>
-                    (x³ + 4x² - x + 6) ÷ (x² + 1)
-                </li>
+            <input type="text" id="answer2" placeholder="Enter your answer here">
 
-                <li>
-                    (3x⁴ - 2x³ + 5x - 7) ÷ (x² - x + 2)
-                </li>
+            <br><br>
 
-                <li>
-                    (x⁵ + 2x³ - 4) ÷ (x² + 3)
-                </li>
+            <button onclick="checkProblem2()">
+                Check Answer
+            </button>
 
-            </ol>
+            <button onclick="showProblem2Solution()">
+                Show Solution
+            </button>
+
+            <button onclick="hideProblem2Solution()">
+                Hide Solution
+            </button>
+
+            <p id="feedback2"></p>
+
+            <div id="solution2"></div>
 
         </section>
 
@@ -138,4 +162,5 @@
     </footer>
 
 </body>
+
 </html>

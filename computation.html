@@ -50,93 +50,51 @@
             <h2>Polynomial Division Calculator</h2>
 
             <p>
-                Use this calculator to perform synthetic division.
-                Enter polynomial coefficients and a divisor root to
-                calculate the quotient, remainder, and step-by-step work.
+                Use this calculator to perform polynomial long division.
+                Enter dividend and divisor coefficients to calculate
+                the quotient, remainder, and step-by-step work.
             </p>
 
         </section>
 
         <section>
 
-            <!-- Method Selection Section:
-         Allows users to choose between
-         synthetic division and long division. -->
 
-            <h2>Select Division Method</h2>
+            <h2>How to Use the Calculator</h2>
 
-            <label for="method">
-                Method:
-            </label>
+            <p>
+                Enter the coefficients of the dividend polynomial separated by commas.
+            </p>
 
-            <select id="method" onchange="changeMethod()">
+            <p>
+                Example:
+                x³ + 4x² - x + 6
+            </p>
 
-                <option value="synthetic">
-                    Synthetic Division
-                </option>
+            <p>
+                Enter:
+                <strong>1,4,-1,6</strong>
+            </p>
 
-                <option value="long">
-                    Long Division
-                </option>
+            <p>
+                Enter the coefficients of the divisor polynomial.
+            </p>
 
-            </select>
+            <p>
+                Example:
+                x² + 1
+            </p>
 
-            <div id="syntheticInstructions">
-
-                <h2>How to Use the Synthetic Division Calculator</h2>
-
-                <p>
-                    Enter the coefficients of your polynomial separated by commas.
-                </p>
-
-                <p>
-                    Example:
-                    x³ + 5x² + 2x - 8
-                </p>
-
-                <p>
-                    Should be entered as:
-                    <strong>1,5,2,-8</strong>
-                </p>
-
-                <p>
-                    If dividing by (x - 2), enter:
-                    <strong>2</strong>
-                    as the divisor root.
-                </p>
-
-            </div>
-
-            <div id="longInstructions" style="display:none;">
-
-                <h2>Long Division Information</h2>
-
-                <p>
-                    Long division is used when the divisor is not in the form x - c.
-                </p>
-
-                <p>
-                    Examples include:
-                </p>
-
-                <ul>
-                    <li>x² - 2</li>
-                    <li>x² + 1</li>
-                    <li>x² - x + 2</li>
-                </ul>
-
-                <p>
-                    Use the Practice Problems page to work through
-                    long division examples and solutions.
-                </p>
-
-            </div>
+            <p>
+                Enter:
+                <strong>1,0,1</strong>
+            </p>
 
             <label for="coefficients">
                 Dividend Coefficients:
             </label>
 
-            <input type="text" id="coefficients" placeholder="Example: 1,5,2,-8">
+            <input type="text" id="coefficients" placeholder="Example: 1,4,-1,6">
 
             <br><br>
 
@@ -144,17 +102,18 @@
                 Divisor Coefficients:
             </label>
 
-            <input type="text" id="divisor" placeholder="Example: 1,-2">
+            <input type="text" id="divisor" placeholder="Example: 1,0,1">
 
-            <button onclick="calculateDivision()">
+            <br><br>
+
+            <button onclick="longDivision()">
                 Calculate
             </button>
-
         </section>
 
         <!-- Results Section:
      Displays the quotient, remainder,
-     and all steps used in the synthetic division process. -->
+     and all steps used in the polynomial long division process. -->
 
         <section>
 

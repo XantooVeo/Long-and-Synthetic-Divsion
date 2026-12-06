@@ -1,54 +1,84 @@
-// Synthetic Division Calculator
-function syntheticDivision() {
+// Long Division Calculator
+function longDivision() {
 
-    let coefficients =
+    let dividend =
         document.getElementById("coefficients")
             .value
             .split(",")
             .map(Number);
 
     let divisor =
-        Number(document.getElementById("divisor").value);
+        document.getElementById("divisor")
+            .value
+            .split(",")
+            .map(Number);
 
-    let results = [];
+    let quotient = [];
 
-    let steps = "";
+    let workingDividend =
+        [...dividend];
 
-    results[0] = coefficients[0];
+    let steps =
+        "";
 
-    steps += "Bring down " + coefficients[0] + "<br>";
+    while (
+        workingDividend.length >= divisor.length
+    ) {
 
-    for (let i = 1; i < coefficients.length; i++) {
+        let leadingTerm =
+            workingDividend[0] /
+            divisor[0];
 
-        let multiplied =
-            results[i - 1] * divisor;
+        quotient.push(
+            leadingTerm
+        );
 
-        steps += results[i - 1] +
-            " × " + divisor +
-            " = " + multiplied + "<br>";
+        steps +=
+            "Divide " +
+            workingDividend[0] +
+            " by " +
+            divisor[0] +
+            " = " +
+            leadingTerm +
+            "<br>";
 
-        results[i] =
-            coefficients[i] + multiplied;
+        for (
+            let i = 0;
+            i < divisor.length;
+            i++
+        ) {
 
-        steps += coefficients[i] +
-            " + " + multiplied +
-            " = " + results[i] +
+            workingDividend[i] -=
+                leadingTerm *
+                divisor[i];
+        }
+
+        steps +=
+            "Subtract multiplied divisor.<br>";
+
+        while (
+            workingDividend.length > 0 &&
+            Math.abs(workingDividend[0]) < 0.0001
+        ) {
+
+            workingDividend.shift();
+        }
+
+        steps +=
+            "Remaining coefficients: " +
+            workingDividend.join(", ") +
             "<br><br>";
     }
 
-    let remainder =
-        results[results.length - 1];
-
-    results.pop();
-
     document.getElementById("quotientOutput")
         .textContent =
-        "Quotient Coefficients: "
-        + results.join(", ");
+        "Quotient Coefficients: " +
+        quotient.join(", ");
 
     document.getElementById("remainderOutput")
         .textContent =
-        "Remainder: " + remainder;
+        "Remainder Coefficients: " +
+        workingDividend.join(", ");
 
     document.getElementById("stepsOutput")
         .innerHTML =
